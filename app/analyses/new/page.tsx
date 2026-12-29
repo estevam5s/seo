@@ -86,7 +86,7 @@ export default function NewAnalysisPage() {
       <nav className="border-b border-[#1e2d3d] bg-[#0f1923]/80 backdrop-blur sticky top-0 z-50">
         <div className="max-w-3xl mx-auto px-4 py-4 flex items-center gap-3">
           <Link href="/" className="text-gray-400 hover:text-white transition-colors"><ArrowLeft className="w-4 h-4" /></Link>
-          <Search className="w-4 h-4 text-cyan-400" />
+          <img src="/icon.svg" alt="" width={24} height={24} className="w-6 h-6" />
           <span className="font-bold text-white">SEO Analyzer AI</span>
           <span className="text-gray-600">/</span>
           <span className="text-gray-400">Nova Análise</span>

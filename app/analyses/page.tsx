@@ -15,7 +15,7 @@ export default function AnalysesPage() {
         <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Link href="/" className="flex items-center gap-2">
-              <Search className="w-4 h-4 text-cyan-400" />
+              <img src="/icon.svg" alt="" width={24} height={24} className="w-6 h-6" />
               <span className="font-bold text-white">SEO Analyzer AI</span>
             </Link>
             <span className="text-gray-600">/</span>

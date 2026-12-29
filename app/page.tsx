@@ -25,9 +25,8 @@ export default function Home() {
       <nav className="border-b border-[#1e2d3d] bg-[#0f1923]/80 backdrop-blur sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center">
-              <Search className="w-4 h-4 text-cyan-400" />
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/icon.svg" alt="" width={32} height={32} className="w-8 h-8 rounded-lg" />
             <div>
               <span className="font-bold text-white">SEO Analyzer</span>
               <span className="text-cyan-400 font-bold"> AI</span>
