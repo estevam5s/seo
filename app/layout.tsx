@@ -1,15 +1,4 @@
-import type { Metadata } from "next";
-import "./globals.css";
-
-export const metadata: Metadata = {
-  title:       "SEO Analyzer AI",
-  description: "Full-stack SEO & performance analysis powered by AI",
-};
-
-export default function Root({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="pt-BR">
-      <body>{children}</body>
-    </html>
-  );
-}
+import type { Metadata, Viewport } from "next"; import type { ReactNode } from "react"; import "./base.css"; import { casa } from "@/lib/c/casa";
+export const metadata: Metadata = { metadataBase: new URL(casa.url), title: { default: "SEO Analyzer: análise de SEO grátis e em português", template: "%s | SEO Analyzer" }, description: "Verifique uma página ou o site inteiro, entenda cada problema em português claro e veja como corrigir. Gratuito, feito no LTD da Estácio Florianópolis.", openGraph: { type: "website", locale: "pt_BR", siteName: casa.nome }, twitter: { card: "summary_large_image" } };
+export const viewport: Viewport = { themeColor: "#003566", width: "device-width", initialScale: 1 };
+export default function R({ children }: { children: ReactNode }) { return <html lang="pt-BR" suppressHydrationWarning><body>{children}</body></html>; }

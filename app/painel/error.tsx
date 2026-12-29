@@ -1,0 +1,2 @@
+"use client";
+export default function E({ reset }: { reset: () => void }) { return <div className="b-quadro" style={{ marginTop: 20, maxWidth: 640 }}><h1 style={{ fontSize: 26, fontWeight: 600 }}>Esta tela não abriu</h1><p className="mt" style={{ margin: "10px 0 18px" }}>O erro foi do sistema. Os seus dados continuam guardados.</p><button className="bt2" style={{ justifySelf: "start", alignSelf: "start" }} onClick={reset}>Tentar de novo</button></div>; }

@@ -22,14 +22,13 @@ jobs:
         with:
           node-version: 22
       - name: Instalar
-        run: npm install --no-audit --no-fund --legacy-peer-deps
+        run: npm install --no-audit --no-fund
       - name: Conferir os tipos
-        run: npm run type-check
+        run: npx tsc --noEmit
       - name: Montar
         run: npm run build
-        env:
-          NEXT_PUBLIC_SUPABASE_URL: https://exemplo.supabase.co
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: exemplo
+      - name: Testar o motor
+        run: npm run testes
   segredos:
     if: github.repository_owner != 'estevam5s' || !github.event.repository.private
     runs-on: ubuntu-latest

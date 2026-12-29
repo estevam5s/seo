@@ -1,0 +1,5 @@
+Contact: mailto:contato@estevamsouza.com.br
+Expires: 2027-12-29T00:00:00.000Z
+Preferred-Languages: pt-BR, pt
+Canonical: https://seo.ltdestacio.com.br/.well-known/security.txt
+Policy: https://seo.ltdestacio.com.br/legal/seguranca

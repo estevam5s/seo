@@ -1,0 +1,1 @@
+import { casa } from "@/lib/c/casa"; export default function r() { return { rules: { userAgent: "*", allow: "/", disallow: ["/painel", "/admin", "/api/", "/r/"] }, sitemap: casa.url + "/sitemap.xml" }; }

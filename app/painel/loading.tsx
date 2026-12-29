@@ -1,0 +1,1 @@
+export default function L() { return <div className="b-grade" role="status" aria-label="Carregando" style={{ marginTop: 20 }}>{["b-l2", "", "", "b-l2", "b-l2"].map((c, i) => <div key={i} className={`osso ${c}`} style={{ animationDelay: `${i * 120}ms` }} />)}</div>; }

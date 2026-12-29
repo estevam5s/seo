@@ -1,0 +1,3 @@
+import { notFound } from "next/navigation"; import { Editor } from "@/components/painel/ad"; import { Cab2 } from "@/components/painel/pt"; import { ler } from "@/lib/db"; import { exige } from "@/lib/exige"; import { uuid } from "@/lib/painel";
+export const metadata = { title: "Editar guia" };
+export default async function P({ params }: { params: Promise<{ id: string }> }) { await exige(true); const { id } = await params, [a] = id === "novo" ? [{ slug: "", titulo: "", resumo: "", tema: "", texto: "", publicado: false }] : await ler("artigos", { id: uuid(id) }); if (!a) notFound(); return <><Cab2 t={id === "novo" ? "Novo guia" : "Editar guia"} p="A prévia ao lado usa as mesmas regras do site." /><Editor key={id} a={a} /></>; }

@@ -1,0 +1,3 @@
+import { analisaSite } from "../lib/motor"; import { REGRA } from "../lib/regras";
+void (async () => { const [u, l = "8", p = "3"] = process.argv.slice(2); const { resumo: r, paginas } = await analisaSite(u, { limite: +l, prof: +p }, (e, x) => console.log(x + "%", e), 100);
+console.log(r.host, r.notas, r.letra, "páginas", r.paginas, "de", r.achadas, r.cortou ?? "", r.segundos + "s", r.tecnica, "mapa", r.mapa.urls); for (const g of r.grupos) console.log(`${REGRA[g.r].sev.padEnd(8)} ${g.r.padEnd(22)} ${g.paginas}p ${g.n} ${g.d ?? ""} ${(g.ex ?? []).slice(0, 2).join(" | ")}`); for (const x of paginas) console.log(x.notas.geral, x.status, x.prof, x.recebe, x.forca, x.palavras, x.final); process.exit(0); })();

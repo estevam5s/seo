@@ -1,0 +1,2 @@
+"use client"; import "./(site)/site.css";
+export default function E({ reset }: { reset: () => void }) { return <div className="site" style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: 24, background: "#fffcf2" }}><main className="cart" style={{ maxWidth: 580, height: "auto", display: "grid", gap: 18, justifyItems: "start" }}><h1 style={{ fontSize: 40 }}>Algo falhou aqui</h1><p>O erro foi do sistema, não seu. Tente de novo em instantes.</p><button className="bt s" onClick={reset}>Tentar de novo</button></main></div>; }

@@ -1,0 +1,20 @@
+import type { Notas, Pagina, Resumo } from "./motor/tipos";
+export type { Notas, Pagina, Resumo } from "./motor/tipos";
+export type Eu = { id: string; nome: string; email: string; papel: "cliente" | "admin"; empresa: string | null; totp: boolean; pendente: boolean; avisos: number };
+export type Estado = "andando" | "pronta" | "falhou" | "cancelada";
+export type Projeto = { id: string; usuario_id: string; host: string; url: string; nome: string; frequencia: "manual" | "semanal" | "mensal"; limite: number; meta: number; proxima_em: string | null; criado_em: string };
+export type Analise = { id: string; usuario_id: string; projeto_id: string; url: string; limite: number; prof: number; automatica: boolean; estado: Estado; etapa: string; pct: number; feitas: number; nota: number | null; notas: Notas | null; resumo: Resumo | null; erro: string | null; parecer: Parecer | null; paginas: number; segundos: number | null; publica: string | null; criado_em: string; fim_em: string | null };
+/** Linha curta, sem o resumo inteiro. */
+export type Linha = Omit<Analise, "resumo" | "parecer" | "prof" | "publica"> & { sev?: Record<string, number> };
+export type LinhaPagina = { id: number; ordem: number; url: string; status: number; nota: number; titulo: string | null; dados: Pagina };
+export type Tarefa = { id: string; projeto_id: string; regra: string; situacao: "aberta" | "fazendo" | "feita" | "ignorada"; paginas: number; exemplos: string[]; nota: string | null; criado_em: string; feita_em: string | null; visto_em: string };
+export type Palavra = { id: string; projeto_id: string; termo: string; url: string | null; criado_em: string };
+export type Parecer = { resumo: string; passos: { titulo: string; porque: string; como: string; regras: string[] }[]; textos: { url: string; titulo: string; descricao: string }[]; modelo: string; em: string };
+export type Aviso = { id: number; texto: string; link: string | null; lido: boolean; criado_em: string };
+export type Pedido = { id: string; protocolo: string; usuario_id: string | null; assunto: string; nome: string; email: string; mensagem: string; situacao: string; criado_em: string; atualizado_em: string };
+export type Resposta = { id: number; texto: string; equipe: boolean; interna: boolean; criado_em: string };
+export const SIT_PEDIDO: Record<string, string> = { novo: "Novo", em_analise: "Em análise", aguardando: "Aguardando você", concluido: "Concluído" };
+export const SIT_TAREFA: Record<Tarefa["situacao"], string> = { aberta: "A fazer", fazendo: "Fazendo", feita: "Feita", ignorada: "Deixar como está" };
+export const FREQ: Record<Projeto["frequencia"], string> = { manual: "Só quando eu pedir", semanal: "Toda semana", mensal: "Todo mês" };
+export const ASSUNTOS = ["Pedir uma conta", "Dúvida sobre um relatório", "Problema no site", "Privacidade e dados", "Outro assunto"] as const;
+export const CAMPOS_LINHA = "id,usuario_id,projeto_id,url,limite,automatica,estado,etapa,pct,feitas,nota,notas,erro,paginas,segundos,criado_em,fim_em,sev:resumo->porSev";

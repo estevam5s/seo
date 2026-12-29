@@ -1,0 +1,3 @@
+import type { Metadata } from "next"; import Link from "next/link"; import { Ph } from "@/components/ui"; import { LEGAL } from "@/lib/legal";
+export const metadata: Metadata = { title: "Documentos legais", description: "Privacidade, termos, cookies, LGPD, segurança, uso aceitável, robô, acessibilidade e créditos do SEO Analyzer.", alternates: { canonical: "/legal" } };
+export default function P() { return <><Ph t="Documentos" p="As regras do projeto, em linguagem simples." f="livros" /><section className="sec"><div className="cont g3">{LEGAL.map((d) => <Link key={d.id} className="cart" href={`/legal/${d.id}`}><h2 style={{ fontSize: 25 }}>{d.nome}</h2><p>{d.resumo}</p></Link>)}</div></section></>; }
